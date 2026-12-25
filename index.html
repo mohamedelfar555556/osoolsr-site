@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أصول الشياكة والرشاد | متجر ملابس</title>
-<meta name="description" content="أصول الشياكة والرشاد — متجر ملابس رجالي وحريمي بذوق عالمي. osoolsr.com">
+<meta name="description" content="أصول الشياكة والرشاد — متجر ملابس رجالي وحريمي بذوق عالمي في مصر. تسوق تشكيلات أنيقة، دفع عند الاستلام وشحن داخل مصر.">
+<link rel="canonical" href="https://osoolsr.com/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="أصول الشياكة والرشاد">
+<meta property="og:title" content="أصول الشياكة والرشاد | متجر ملابس رجالي وحريمي">
+<meta property="og:description" content="متجر ملابس أنيق بروح عالمية — رجالي وحريمي، دفع عند الاستلام وشحن داخل مصر.">
+<meta property="og:url" content="https://osoolsr.com/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"أصول الشياكة والرشاد","alternateName":"Osool El Shiaka Wal Rashad","url":"https://osoolsr.com/","description":"متجر ملابس رجالي وحريمي بذوق عالمي في مصر","currenciesAccepted":"EGP","paymentAccepted":"Cash on Delivery","areaServed":"EG"}</script>
 <style>
 :root{--bg:#0d0c0a;--card:#171512;--gold:#c9a86a;--cream:#f3ead9;--muted:#b8a888}
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--cream)}
@@ -23,7 +32,7 @@ section{padding:4rem 5%}h2{font-size:2.4rem;font-weight:500}.sub{color:var(--mut
 footer{padding:3rem 5%;border-top:1px solid #2a261f;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .drawer{position:fixed;inset:0 auto 0 0;width:min(380px,90vw);background:#151310;z-index:20;padding:1.5rem;transform:translateX(-110%);transition:.35s;overflow:auto}.drawer.open{transform:none}.close{float:left;background:none;border:0;color:var(--cream);font-size:1.4rem;cursor:pointer}
 @media(max-width:700px){nav{display:none}.hero{min-height:76vh}}
-</style></head>
+.prod .img,.cat{cursor:zoom-in}.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:none;align-items:center;justify-content:center;overflow:hidden}.lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:90vh;transition:transform .35s;cursor:zoom-in}.lightbox.zoom img{transform:scale(2);cursor:zoom-out}.lb-close{position:absolute;top:1rem;left:1rem;background:var(--gold);border:0;width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer}.lb-cap{position:absolute;bottom:1.2rem;color:var(--cream);background:rgba(0,0,0,.6);padding:.6rem 1.2rem;border-radius:999px}</style></head>
 <body>
 <header><a class="logo" href="#">أصول الشياكة والرشاد<small>OSOOL SR</small></a>
 <nav><a href="#men">رجالي</a><a href="#women">حريمي</a><a href="#shop">التشكيلة</a><a href="#about">عن المتجر</a></nav>
@@ -55,7 +64,13 @@ footer{padding:3rem 5%;border-top:1px solid #2a261f;color:var(--muted);display:f
 <footer><span>أصول الشياكة والرشاد © 2026</span><span dir="ltr">osoolsr.com</span></footer>
 
 <aside class="drawer" id="drawer"><button class="close" onclick="toggleCart()">×</button><h2>سلة التسوق</h2><div id="items">السلة فاضية</div><h3>الإجمالي: <span id="total">0</span> جنيه</h3><button class="add" onclick="alert('الطلبات هتفتح قريباً مع افتتاح المتجر')">إتمام الطلب</button></aside>
+<div class="lightbox" id="lightbox" onclick="lbClick(event)"><button class="lb-close" onclick="closeLb(event)">×</button><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></div>
 <script>
+function openLb(src,cap){let lb=document.getElementById('lightbox');document.getElementById('lbImg').src=src;document.getElementById('lbCap').textContent=cap||'';lb.classList.add('open');lb.classList.remove('zoom')}
+function closeLb(e){e.stopPropagation();document.getElementById('lightbox').classList.remove('open','zoom')}
+function lbClick(e){if(e.target.id=='lbImg'){document.getElementById('lightbox').classList.toggle('zoom')}else if(e.target.id=='lightbox'){closeLb(e)}}
+document.addEventListener('click',e=>{let img=e.target.closest('.prod .img img,.cat img');if(img){e.preventDefault();openLb(img.src,img.alt)}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')document.getElementById('lightbox').classList.remove('open','zoom')});
 const P=[
 {n:'جاكيت رجالي كلاسيك',c:'men',p:1899,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80'},
 {n:'قميص رجالي أنيق',c:'men',p:899,img:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80'},

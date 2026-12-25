@@ -1,29 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أصول الشياكة والرشاد | قريباً</title>
-<meta name="description" content="أصول الشياكة والرشاد — يتم تحديث الموقع، قريباً.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أصول الشياكة والرشاد | متجر ملابس</title>
+<meta name="description" content="أصول الشياكة والرشاد — متجر ملابس رجالي بذوق عالمي في مصر. تسوق تشكيلات أنيقة، دفع عند الاستلام وشحن داخل مصر.">
 <link rel="canonical" href="https://osoolsr.com/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="أصول الشياكة والرشاد">
+<meta property="og:title" content="أصول الشياكة والرشاد | متجر ملابس رجالي">
+<meta property="og:description" content="متجر ملابس أنيق بروح عالمية — رجالي، دفع عند الاستلام وشحن داخل مصر.">
+<meta property="og:url" content="https://osoolsr.com/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"أصول الشياكة والرشاد","alternateName":"Osool El Shiaka Wal Rashad","url":"https://osoolsr.com/","description":"متجر ملابس رجالي بذوق عالمي في مصر","currenciesAccepted":"EGP","paymentAccepted":"Cash on Delivery","areaServed":"EG"}</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#ffffff 0%,#f3ead8 75%);font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#123a32;text-align:center;padding:24px}
-.box{border:1px solid rgba(201,162,39,.55);border-radius:28px;padding:64px 48px;max-width:640px;width:100%;background:rgba(255,255,255,.65)}
-.mark{font-size:15px;letter-spacing:6px;color:#c9a227;margin-bottom:28px}
-h1{font-size:clamp(30px,6vw,48px);font-weight:800;line-height:1.4;margin-bottom:18px}
-p{font-size:clamp(17px,3.5vw,22px);color:#4a5a55;line-height:1.9}
-.line{width:72px;height:2px;background:#c9a227;margin:30px auto}
-.domain{font-size:17px;letter-spacing:2px;color:#c9a227;direction:ltr}
-</style>
-</head>
+:root{--bg:#0d0c0a;--card:#171512;--gold:#c9a86a;--cream:#f3ead9;--muted:#b8a888}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--bg);color:var(--cream)}
+a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:9;background:rgba(13,12,10,.92);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:1rem 5%}
+.logo{font-size:1.4rem}.logo small{display:block;letter-spacing:.3em;color:var(--gold);font-size:.65rem}
+nav{display:flex;gap:1.4rem}.cart{background:var(--gold);color:#111;border:0;padding:.7rem 1.2rem;border-radius:999px;cursor:pointer;font-weight:bold}
+.hero{min-height:88vh;display:flex;align-items:center;padding:4rem 5%;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800&q=80') center/cover}
+.hero h1{font-size:clamp(3rem,8vw,6rem);margin:.2rem 0;font-weight:500}.kicker{letter-spacing:.35em;color:var(--gold)}
+.hero p{max-width:560px;line-height:2;color:#e8dcc3}.btn{display:inline-block;background:var(--gold);color:#111;padding:1rem 2rem;border-radius:999px;font-weight:bold;margin-top:1rem}
+section{padding:4rem 5%}h2{font-size:2.4rem;font-weight:500}.sub{color:var(--muted)}
+.cats,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.cat{height:460px;border-radius:22px;overflow:hidden;position:relative}.cat img,.prod img{width:100%;height:100%;object-fit:cover;transition:.5s}.cat:hover img,.prod:hover img{transform:scale(1.06)}
+.cat div{position:absolute;inset:auto 1.2rem 1.2rem;background:rgba(0,0,0,.68);padding:1rem;border-radius:16px}
+.filters{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.5rem 0}.filters button{background:transparent;color:var(--cream);border:1px solid var(--gold);padding:.65rem 1.3rem;border-radius:999px;cursor:pointer}.filters button.on{background:var(--gold);color:#111}
+.prod{background:var(--card);border-radius:20px;overflow:hidden}.prod .img{height:340px;overflow:hidden}.prod .info{padding:1.1rem}.price{color:var(--gold);font-size:1.2rem}.add{width:100%;background:var(--gold);border:0;padding:.85rem;border-radius:999px;font-weight:bold;cursor:pointer}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}.feat{border:1px solid #333;padding:1.4rem;border-radius:18px}
+footer{padding:3rem 5%;border-top:1px solid #2a261f;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.drawer{position:fixed;inset:0 auto 0 0;width:min(380px,90vw);background:#151310;z-index:20;padding:1.5rem;transform:translateX(-110%);transition:.35s;overflow:auto}.drawer.open{transform:none}.close{float:left;background:none;border:0;color:var(--cream);font-size:1.4rem;cursor:pointer}
+@media(max-width:700px){nav{display:none}.hero{min-height:76vh}}
+.prod .img,.cat{cursor:zoom-in}.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:none;align-items:center;justify-content:center;overflow:hidden}.lightbox.open{display:flex}.lightbox img{max-width:94vw;max-height:90vh;transition:transform .35s;cursor:zoom-in}.lightbox.zoom img{transform:scale(2);cursor:zoom-out}.lb-close{position:absolute;top:1rem;left:1rem;background:var(--gold);border:0;width:44px;height:44px;border-radius:50%;font-size:1.3rem;cursor:pointer}.lb-cap{position:absolute;bottom:1.2rem;color:var(--cream);background:rgba(0,0,0,.6);padding:.6rem 1.2rem;border-radius:999px}.topbar{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:.6rem;align-items:center;justify-content:center;text-align:center;background:rgba(10,9,7,.94);color:var(--cream);font-size:clamp(1.6rem,5vw,3rem);padding:2rem;transition:opacity .8s}.topbar small{color:var(--gold);font-size:1rem;letter-spacing:.2em}.topbar.hide{opacity:0;pointer-events:none}</style></head>
 <body>
-<div class="box">
-<div class="mark">OSOOL SR</div>
-<h1>يتم تحديث الموقع</h1>
-<p>جارٍ العمل على الموقع، وسيتم التحديث قريباً</p>
-<div class="line"></div>
-<div class="domain">osoolsr.com</div>
-</div>
-</body>
-</html>
+<a class="topbar" id="splash" href="#shop" onclick="hideSplash()"><small>OSOOL SR</small>قريباً — يتم العمل على المتجر الآن<small>دوس هنا وشوف التشكيلة ↓</small></a><script>function hideSplash(){document.getElementById("splash").classList.add("hide")}setTimeout(hideSplash,5000);</script>
+<header><a class="logo" href="#">أصول الشياكة والرشاد<small>OSOOL SR</small></a>
+<nav><a href="#men">رجالي</a><a href="#shop">التشكيلة</a><a href="#about">عن المتجر</a></nav>
+<button class="cart" onclick="toggleCart()">السلة (<span id="count">0</span>)</button></header>
+
+<div class="hero"><div><div class="kicker">NEW COLLECTION</div><h1>شياكة تليق بيك</h1>
+<p>متجر ملابس رجالي بذوق عالمي، قطع مختارة بعناية وجودة تليق باسم أصول الشياكة والرشاد.</p>
+<a class="btn" href="#shop">تسوق التشكيلة</a></div></div>
+
+<section><h2>تسوق حسب القسم</h2><p class="sub">رجالي وقطع أساسية لكل يوم ومناسبة.</p>
+<div class="cats">
+<a class="cat" id="men" href="#shop" onclick="filter('men')"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1000&q=80" alt="ملابس رجالي"><div><h3>القسم الرجالي</h3><p>بدل، قمصان، جاكيتات وقطع أساسية</p></div></a>
+
+<a class="cat" href="#shop" onclick="filter('all')"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1000&q=80" alt="تشكيلة جديدة"><div><h3>وصل حديثاً</h3><p>أحدث القطع المختارة</p></div></a>
+</div></section>
+
+<section id="shop"><h2>التشكيلة</h2><p class="sub">صور توضيحية مؤقتة، وصور المنتجات الأصلية هتتضاف قبل الافتتاح.</p>
+<div class="filters"><button class="on" onclick="filter('all',this)">الكل</button><button onclick="filter('men',this)">رجالي</button></div>
+<div class="products" id="products"></div></section>
+
+<section><div class="features">
+<div class="feat"><h3>دفع عند الاستلام</h3><p>ادفع لما طلبك يوصلك.</p></div>
+<div class="feat"><h3>شحن داخل مصر</h3><p>توصيل لحد باب البيت.</p></div>
+<div class="feat"><h3>جودة مختارة</h3><p>قطع بعناية تليق بذوقك.</p></div>
+<div class="feat"><h3>استبدال سهل</h3><p>لو المقاس مش مناسب، نبدله.</p></div>
+</div></section>
+
+<section id="about"><h2>عن أصول الشياكة والرشاد</h2><p class="sub" style="line-height:2;max-width:760px">براند ملابس مصري بروح عالمية. بنختار كل قطعة عشان تجمع بين الشياكة والراحة والجودة، للملابس الرجالي.</p></section>
+<footer><span>أصول الشياكة والرشاد © 2026</span><span dir="ltr">osoolsr.com</span></footer>
+
+<aside class="drawer" id="drawer"><button class="close" onclick="toggleCart()">×</button><h2>سلة التسوق</h2><div id="items">السلة فاضية</div><h3>الإجمالي: <span id="total">0</span> جنيه</h3><button class="add" onclick="alert('الطلبات هتفتح قريباً مع افتتاح المتجر')">إتمام الطلب</button></aside>
+<div class="lightbox" id="lightbox" onclick="lbClick(event)"><button class="lb-close" onclick="closeLb(event)">×</button><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></div>
+<script>
+function openLb(src,cap){let lb=document.getElementById('lightbox');document.getElementById('lbImg').src=src;document.getElementById('lbCap').textContent=cap||'';lb.classList.add('open');lb.classList.remove('zoom')}
+function closeLb(e){e.stopPropagation();document.getElementById('lightbox').classList.remove('open','zoom')}
+function lbClick(e){if(e.target.id=='lbImg'){document.getElementById('lightbox').classList.toggle('zoom')}else if(e.target.id=='lightbox'){closeLb(e)}}
+document.addEventListener('click',e=>{let img=e.target.closest('.prod .img img,.cat img');if(img){e.preventDefault();openLb(img.src,img.alt)}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')document.getElementById('lightbox').classList.remove('open','zoom')});
+const P=[
+{n:'جاكيت رجالي كلاسيك',c:'men',p:1899,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80'},
+{n:'قميص رجالي أنيق',c:'men',p:899,img:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80'},
+{n:'بدلة رجالي فاخرة',c:'men',p:3499,img:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80'},
+{n:'بدلة رجالي فاخرة',c:'men',p:3999,img:'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80'},
+{n:'تيشيرت رجالي قطن',c:'men',p:549,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80'},
+{n:'بنطلون جينز رجالي',c:'men',p:999,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&q=80'}];
+let cart=[];
+function render(list){document.getElementById('products').innerHTML=list.map((x,i)=>`<div class="prod"><div class="img"><img src="${x.img}" alt="${x.n}"></div><div class="info"><h3>${x.n}</h3><p class="price">${x.p.toLocaleString('ar-EG')} جنيه</p><button class="add" onclick="add(${P.indexOf(x)})">ضيف للسلة</button></div></div>`).join('')}
+function filter(c,btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');render(c=='all'?P:P.filter(x=>x.c==c))}
+function add(i){cart.push(P[i]);update()}
+function update(){document.getElementById('count').textContent=cart.length;document.getElementById('total').textContent=cart.reduce((s,x)=>s+x.p,0).toLocaleString('ar-EG');document.getElementById('items').innerHTML=cart.length?cart.map(x=>`<p>${x.n} — ${x.p.toLocaleString('ar-EG')} جنيه</p>`).join(''):'السلة فاضية'}
+function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
+render(P);
+</script></body></html>

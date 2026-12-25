@@ -5,7 +5,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}body{font-family:Cairo,sans-serif;color:#111;background:#fff}a{color:inherit;text-decoration:none}
-.top{background:#111;color:#fff;text-align:center;font-size:12px;letter-spacing:2px;padding:10px}
+.top{background:#000;color:#fff;text-align:center;font-size:13px;font-weight:800;letter-spacing:1px;padding:11px}.top b{color:#ff3b30}
+.sale{background:#000;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:34px 5vw;flex-wrap:wrap}.sale h2{font-size:clamp(28px,4.5vw,52px);font-weight:800}.sale h2 span{color:#ff3b30}.sale a{background:#fff;color:#000;font-weight:800;padding:14px 36px}.sale a:hover{background:#ff3b30;color:#fff}
+.badge{position:absolute;top:12px;right:12px;background:#ff3b30;color:#fff;font-size:12px;font-weight:800;padding:5px 12px;z-index:2}.card{position:relative}.card img{transition:.4s}.card:hover img{transform:scale(1.02)}.old{text-decoration:line-through;color:#bbb;margin-inline-start:8px;font-size:14px}
 header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;z-index:9}
 .logo{font-size:24px;font-weight:800}.logo small{display:block;font-family:Marcellus;letter-spacing:5px;font-size:10px;color:#999;font-weight:400}
 nav{display:flex;gap:34px;font-size:15px}nav a:hover{color:#b08d4f}.cart{border:1px solid #111;background:#fff;padding:9px 20px;cursor:pointer;font-family:Cairo}
@@ -15,6 +17,17 @@ h1{font-size:clamp(44px,6vw,84px);line-height:1.15;font-weight:800}
 .hero-txt p{color:#666;font-size:18px;line-height:2;margin:26px 0 38px;max-width:480px}
 .btn{display:inline-block;background:#111;color:#fff;padding:16px 44px;font-size:15px}.btn:hover{background:#b08d4f}
 .hero-img{background:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1400&q=85') center/cover;min-height:60vh}
+.stage{position:relative;min-height:88vh;overflow:hidden;background:linear-gradient(160deg,#f7f2e9,#e9e0cf);perspective:1200px}
+.stage .glow{position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(176,141,79,.35),transparent 70%);top:10%;left:15%}
+.model{position:absolute;bottom:0;width:46%;height:86%;object-fit:cover;object-position:top;border-radius:22px 22px 0 0;box-shadow:0 30px 60px rgba(0,0,0,.25);will-change:transform;transition:transform .25s ease-out}
+.m1{left:4%;z-index:1;animation:sway 7s ease-in-out infinite}
+.m2{left:28%;z-index:3;height:96%;animation:sway 6s ease-in-out infinite reverse}
+.m3{right:4%;z-index:2;animation:sway 8s ease-in-out infinite}
+@keyframes sway{0%,100%{margin-bottom:0}50%{margin-bottom:16px}}
+.chip{position:absolute;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);padding:10px 18px;border-radius:99px;font-size:13px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.15);animation:floaty 5s ease-in-out infinite}
+.c1{top:12%;right:8%}.c2{top:26%;left:6%;animation-delay:1.4s}.c3{bottom:16%;right:14%;animation-delay:2.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media(max-width:900px){.stage{min-height:62vh}.model{width:52%}.m1{left:-6%}.m2{left:26%}.m3{right:-6%}}
 section{padding:100px 5vw}.head{text-align:center;margin-bottom:56px}.head small{letter-spacing:4px;color:#b08d4f;font-size:12px}.head h2{font-size:clamp(30px,4vw,48px);margin-top:12px}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .cat{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer}.cat img{width:100%;height:100%;object-fit:cover;transition:.6s}.cat:hover img{transform:scale(1.05)}
@@ -32,15 +45,20 @@ footer{background:#111;color:#bbb;padding:70px 5vw 36px;text-align:center}footer
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:30}.lb.open{display:flex}.lb img{max-width:92vw;max-height:90vh}
 @media(max-width:900px){nav{display:none}.hero{grid-template-columns:1fr}.cats{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.feat{grid-template-columns:1fr}section{padding:64px 5vw}}
 </style></head><body>
-<div class="top">شحن لجميع المحافظات &nbsp;•&nbsp; الدفع عند الاستلام</div>
+<div class="top">عروض الموسم <b>خصم لحد 50%</b> &nbsp;•&nbsp; شحن لجميع المحافظات &nbsp;•&nbsp; الدفع عند الاستلام</div>
 <header><a class="logo" href="#">أصول الشياكة والرشاد<small>OSOOL SR</small></a>
 <nav><a href="#cats">الأقسام</a><a href="#shop">التشكيلة</a><a href="#story">عن البراند</a></nav>
 <button class="cart" onclick="toggleCart()">السلة (<span id="count">0</span>)</button></header>
 
 <div class="hero"><div class="hero-txt"><div class="kicker">تشكيلة الموسم</div>
 <h1>شياكة<br>تليق بيك.</h1><p>ملابس مختارة بعناية للرجالي والنسائي والأطفالي، بجودة عالية وذوق هادي يفضل معاك.</p>
-<div><a class="btn" href="#shop">تسوق الآن</a></div></div><div class="hero-img"></div></div>
+<div><a class="btn" href="#shop">تسوق الآن</a></div></div><div class="stage" id="stage"><div class="glow"></div>
+<img class="model m1" data-depth="14" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=85" alt="موديل رجالي جاكيت">
+<img class="model m2" data-depth="26" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1000&q=85" alt="موديل رجالي بدلة">
+<img class="model m3" data-depth="18" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=900&q=85" alt="موديل رجالي قميص">
+<div class="chip c1">تشكيلة الموسم ✦</div><div class="chip c2">جودة تليق بيك</div><div class="chip c3">الدفع عند الاستلام</div></div></div>
 
+<div class="sale"><h2>خصم لحد <span>50%</span> على تشكيلة الموسم</h2><a href="#shop">تسوق العروض</a></div>
 <section id="cats"><div class="head"><small>الأقسام</small><h2>تسوق حسب القسم</h2></div>
 <div class="cats">
 <div class="cat" onclick="filter('men')"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1000&q=80"><span>رجالي</span></div>
@@ -72,17 +90,17 @@ footer{background:#111;color:#bbb;padding:70px 5vw 36px;text-align:center}footer
 <script>
 const U=id=>'https://images.unsplash.com/photo-'+id+'?w=800&q=80';
 const P=[
-{n:'بدلة رجالي فاخرة',c:'men',p:3999,img:U('1507679799987-c73779587ccf')},
-{n:'جاكيت رجالي جلد',c:'men',p:2499,img:U('1551028719-00167b16eac5')},
-{n:'قميص رجالي كلاسيك',c:'men',p:899,img:U('1596755094514-f87e34085b2c')},
-{n:'تيشيرت رجالي قطن',c:'men',p:549,img:U('1521572163474-6864f9cf17ab')},
-{n:'فساتين على شماعات',c:'women',p:2299,img:U('1445205170230-053b83016050')},
-{n:'تشكيلة أزياء نسائية',c:'women',p:1799,img:U('1441986300917-64674bd600d8')},
-{n:'قطع نسائية أنيقة',c:'women',p:1299,img:U('1567401893414-76b7b1e5a7a5')},
-{n:'ملابس أطفالي',c:'kids',p:699,img:U('1522771930-78848d9293e8')},
-{n:'تشكيلة أطفال',c:'kids',p:599,img:U('1519238263530-99bdd11df2ea')}];
+{n:'بدلة رجالي فاخرة',c:'men',p:3999,old:5499,b:'خصم 27%',img:U('1507679799987-c73779587ccf')},
+{n:'جاكيت رجالي جلد',c:'men',p:2499,old:3499,b:'الأكثر مبيعاً',img:U('1551028719-00167b16eac5')},
+{n:'قميص رجالي كلاسيك',c:'men',p:899,old:1299,b:'خصم 30%',img:U('1596755094514-f87e34085b2c')},
+{n:'تيشيرت رجالي قطن',c:'men',p:549,old:799,img:U('1521572163474-6864f9cf17ab')},
+{n:'فساتين على شماعات',c:'women',p:2299,old:3199,b:'جديد',img:U('1445205170230-053b83016050')},
+{n:'تشكيلة أزياء نسائية',c:'women',p:1799,old:2499,img:U('1441986300917-64674bd600d8')},
+{n:'قطع نسائية أنيقة',c:'women',p:1299,old:1899,b:'خصم 30%',img:U('1567401893414-76b7b1e5a7a5')},
+{n:'ملابس أطفالي',c:'kids',p:699,old:999,img:U('1522771930-78848d9293e8')},
+{n:'تشكيلة أطفال',c:'kids',p:599,old:849,b:'جديد',img:U('1519238263530-99bdd11df2ea')}];
 let cart=[];
-function render(f='all'){document.getElementById('grid').innerHTML=P.filter(x=>f=='all'||x.c==f).map(x=>{let i=P.indexOf(x);return `<div class="card"><img src="${x.img}" onclick="zoom('${x.img}')"><h3>${x.n}</h3><div class="price"><b>${x.p.toLocaleString('ar-EG')}</b> جنيه</div><button class="add" onclick="add(${i})">أضف للسلة</button></div>`}).join('')}
+function render(f='all'){document.getElementById('grid').innerHTML=P.filter(x=>f=='all'||x.c==f).map(x=>{let i=P.indexOf(x);return `<div class="card">${x.b?`<span class="badge">${x.b}</span>`:''}<img src="${x.img}" onclick="zoom('${x.img}')"><h3>${x.n}</h3><div class="price"><b>${x.p.toLocaleString('ar-EG')} جنيه</b>${x.old?`<span class="old">${x.old.toLocaleString('ar-EG')} جنيه</span>`:''}</div><button class="add" onclick="add(${i})">أضف للسلة</button></div>`}).join('')}
 function filter(f,b){render(f);document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));if(b)b.classList.add('on');document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
 function add(i){cart.push(P[i]);upd()}
 function upd(){document.getElementById('count').textContent=cart.length;document.getElementById('total').textContent=cart.reduce((a,x)=>a+x.p,0).toLocaleString('ar-EG');
@@ -90,4 +108,14 @@ document.getElementById('items').innerHTML=cart.length?cart.map((x,i)=>`<div cla
 function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
 function zoom(s){document.getElementById('lbimg').src=s;document.getElementById('lb').classList.add('open')}
 render();upd();
+// 3D parallax hero: models move right/left with mouse & touch
+(function(){const st=document.getElementById('stage');if(!st)return;const layers=st.querySelectorAll('[data-depth]');
+function move(x,y){layers.forEach(el=>{const d=+el.dataset.depth;el.style.transform=`translate(${x*d}px,${y*d*.4}px) rotateY(${x*6}deg)`})}
+st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect();move((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});
+st.addEventListener('touchmove',e=>{const t=e.touches[0],r=st.getBoundingClientRect();move((t.clientX-r.left)/r.width-.5,(t.clientY-r.top)/r.height-.5)},{passive:true});
+st.addEventListener('mouseleave',()=>move(0,0));
+// gentle auto sway when idle
+let t=0;setInterval(()=>{if(!st.matches(':hover')){t+=.02;move(Math.sin(t)*.28,Math.cos(t*.7)*.08)}},50);
+})();
+
 </script></body></html>
